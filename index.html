@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Калькулятор дивидендов</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#182f2b;font:16px Inter,Arial,sans-serif}main{max-width:1250px;margin:auto;padding:5vw 4vw}h1{font:normal clamp(38px,5vw,74px)/1 Georgia;margin:0 0 12px;letter-spacing:-.045em}header p{color:#59695f;margin:0 0 32px}article{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}section,aside{border-radius:18px;padding:26px}section{background:white;margin-bottom:16px;border:1px solid #d9dfd7}aside{background:#153d33;color:#f5f7e9;position:sticky;top:16px}h2{font:normal 26px Georgia;margin:0 0 22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{font-size:14px;font-weight:600}.field{display:flex;align-items:center;border:1px solid #bfcac0;border-radius:7px;margin:7px 0;background:#fcfcf7}.field:focus-within{outline:2px solid #42876c}input{min-width:0;width:100%;background:none;border:0;padding:11px;font:18px Arial;color:inherit;outline:none}b{padding-right:10px;color:#58685d}small{font-size:12px;font-weight:400;color:#637167;line-height:1.4}output{display:block;font:normal clamp(38px,5vw,68px) Georgia;color:#e0edb0}#status{padding:12px;border-left:4px solid var(--signal);background:#ffffff0d;line-height:1.5}details{margin-top:22px}summary,button{cursor:pointer}dl{margin-bottom:0}dl div{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #ffffff30;padding:10px 0;font-size:14px}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}button{background:transparent;border:1px solid #aab9af;padding:10px 16px;border-radius:7px;color:inherit}@media(max-width:800px){article{display:flex;flex-direction:column}aside,form{width:100%}aside{position:static;order:-1}}@media(max-width:520px){.grid{grid-template-columns:1fr}section,aside{padding:20px}}.note{font-size:14px;line-height:1.5;color:#53645b;margin:0 0 20px}.scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:14px}.scenarios output{font-size:clamp(25px,2.5vw,36px);margin-top:6px}
+:root{--ink:#193c36;--muted:#52685e;--line:#d6e1d7;--accent:#19674e}
+body{background:#eff3eb;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:1420px;padding:clamp(18px,4.5vw,64px);margin:auto}
+header{border-top:5px solid var(--ink);padding:clamp(20px,3.2vw,46px) 0 24px}
+h1{font-size:clamp(36px,5vw,74px);line-height:1.04;overflow-wrap:break-word}
+header p{margin:0 0 18px;line-height:1.5}
+nav{display:flex;gap:10px;flex-wrap:wrap}nav a,button{border:1px solid #adbfaf;border-radius:24px;color:var(--ink);padding:10px 16px;font-size:14px;text-decoration:none;font-weight:600}nav a:hover,button:hover{background:#dfe9dc}
+article{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
+section,aside{padding:clamp(18px,2.3vw,34px);border-radius:20px}
+section{border-color:var(--line);box-shadow:0 5px 22px #163c2a08}section h2{margin-bottom:12px}.grid{gap:22px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{background:#f7f9f5;border-color:#c9d6ca;border-radius:9px}.field input{font-size:18px;font-variant-numeric:tabular-nums;padding:12px}.note{border-bottom:1px solid var(--line);padding-bottom:16px}
+aside{background:linear-gradient(145deg,#193d35,#0c302b);box-shadow:0 10px 30px #163c2a17;max-height:calc(100dvh - 32px);overflow:auto}aside h2{margin:0 0 6px}aside>p:first-of-type{margin:0 0 22px;color:#c7dccc}
+.scenarios{display:flex;flex-direction:column;gap:10px}.scenarios>div{padding:16px;background:#eff6dd;border-radius:12px;color:#244534;font-size:14px}.scenarios output{font:600 clamp(28px,3.3vw,48px)/1.2 "Segoe UI",Arial,sans-serif;color:#163f2c;letter-spacing:-.04em;overflow-wrap:anywhere}.scenarios>div+div{color:#e4edde;background:#ffffff10;border:1px solid #ffffff28}.scenarios>div+div output{font-size:clamp(24px,2.6vw,34px);color:#f1f6e7}
+summary{padding:10px 0}dt,dd{overflow-wrap:anywhere}#inputs,#results{scroll-margin-top:12px}
+@media(max-width:800px){article{display:flex;flex-direction:column}aside{order:-1;position:static;max-height:none}.scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:16px}h2{font-size:24px}.scenarios>div{padding:12px}.scenarios output,.scenarios>div+div output{font-size:clamp(20px,5.4vw,28px)}section,aside{padding:18px}.grid{gap:16px}header{padding-top:22px}}
+
+@media (min-width:561px){
+ .grid>label{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-items:start}
+ .grid>label>.field{align-self:start}
+}
+
+#sum{font:600 clamp(34px,4.5vw,62px)/1.15 "Segoe UI",Arial,sans-serif;color:#e8f5cb;letter-spacing:-.045em;overflow-wrap:anywhere}
+.risk{border-block:1px solid #ffffff35;padding:4px 0}.risk output{font:600 26px/1.2 "Segoe UI",Arial,sans-serif}.risk p{color:#d3dfcf;font-size:14px}
+.mobile-result{display:none}.preview-note{background:#fff1cd;padding:14px;border-radius:10px;margin-bottom:18px}
+@media(max-width:800px){
+ article{display:flex;flex-direction:column}#inputs{order:0}#results{order:1;width:100%;max-height:none;overflow:visible}
+ .mobile-result{display:block;padding:14px;margin:16px 0 0;text-align:center;border-radius:10px;background:#193d35;color:white;font-weight:600;text-decoration:none}
+ #results>h2{margin-bottom:4px}#results>p:first-of-type{margin-bottom:12px}
+ .field input{font-size:18px;min-height:46px}
+}
+</style><main><div id="previewNotice" class="preview-note">Это предварительный просмотр. Для пересчёта скачайте HTML-файл и откройте его в браузере с поддержкой JavaScript.</div><header><h1>Калькулятор дивидендов</h1><p>Сколько квартальной прибыли можно выплатить в следующем месяце</p><nav aria-label="Разделы"><a href="#inputs">Исходные данные</a><a href="#results">Результат расчёта</a></nav></header><article><form id="inputs"><section><h2>Прибыль за квартал</h2><p class="note">Например, для выплаты в апреле сложите выручку и расходы за январь, февраль и март. Инвестиционный бюджет рассчитывается от положительной чистой прибыли за тот же квартал.</p><div class="grid"><label><span class="field-title">Выручка за квартал</span><span class="field"><input aria-label="Выручка за квартал" type="text" inputmode="decimal" required id="i0" value="5550000"><b>₽</b></span><small>Стоимость отгрузок клиентам за три месяца</small></label><label><span class="field-title">Прямые расходы</span><span class="field"><input aria-label="Прямые расходы" type="text" inputmode="decimal" required id="i1" value="1380000"><b>₽</b></span><small>Себестоимость, материалы, сдельные зарплаты</small></label><label><span class="field-title">Косвенные расходы</span><span class="field"><input aria-label="Косвенные расходы" type="text" inputmode="decimal" required id="i2" value="840000"><b>₽</b></span><small>Аренда, оклады, связь и ПО</small></label><label><span class="field-title">Маркетинг и реклама</span><span class="field"><input aria-label="Маркетинг и реклама" type="text" inputmode="decimal" required id="i3" value="195000"><b>₽</b></span><small>Расходы на привлечение клиентов</small></label><label><span class="field-title">Амортизация</span><span class="field"><input aria-label="Амортизация" type="text" inputmode="decimal" required id="i4" value="60000"><b>₽</b></span><small>Износ оборудования и нематериальных активов</small></label><label><span class="field-title">Проценты по кредитам и займам</span><span class="field"><input aria-label="Проценты по кредитам и займам" type="text" inputmode="decimal" required id="i5" value="75000"><b>₽</b></span><small>Только проценты, без тела кредита</small></label><label><span class="field-title">Налоговая нагрузка</span><span class="field"><input aria-label="Налоговая нагрузка" type="text" inputmode="decimal" required id="i6" value="6"><b>%</b></span><small>Налоги в процентах от выручки за квартал</small></label><label><span class="field-title">Инвестиции, % от чистой прибыли</span><span class="field"><input aria-label="Инвестиции, % от чистой прибыли" type="text" inputmode="decimal" required id="i11" value="30"><b>%</b></span><small>Доля прибыли после налога. При убытке бюджет на инвестиции равен нулю.</small></label></div></section><section><h2>Деньги и резервы в месяце выплаты</h2><p class="note">Выберите день выплаты в следующем месяце. Например, для выплаты 20 апреля возьмите остаток на утро 1 апреля и операции с 1 апреля до момента выплаты. Учтите, хватит ли оставшихся денег на обязательные платежи после этой даты.</p><div class="grid"><label><span class="field-title">Остаток на счетах и в кассе</span><span class="field"><input aria-label="Остаток на счетах и в кассе" type="text" inputmode="decimal" required id="i7" value="2450000"><b>₽</b></span><small>На начало месяца выплаты, включая резерв</small></label><label><span class="field-title">Планируемые поступления</span><span class="field"><input aria-label="Планируемые поступления" type="text" inputmode="decimal" required id="receipts" value="1650000"><b>₽</b></span><small>Ожидаемые оплаты от клиентов и другие поступления до момента выплаты</small></label><label><span class="field-title">Планируемые платежи без инвестиций и тела кредита</span><span class="field"><input aria-label="Планируемые платежи без инвестиций и тела кредита" type="text" inputmode="decimal" required id="payments" value="1090000"><b>₽</b></span><small>Платежи до момента выплаты (кроме рассчитываемых дивидендов), включая поставщиков, зарплаты, налоги и проценты</small></label><label><span class="field-title">Оплата инвестиций за месяц</span><span class="field"><input id="monthlyInvestment" type="text" readonly aria-describedby="investmentHint"><b>₽</b></span><small id="investmentHint">Треть квартального бюджета рассчитывается автоматически и включается в платежи месяца.</small></label><label><span class="field-title">Погашение тела кредита</span><span class="field"><input aria-label="Погашение тела кредита" type="text" inputmode="decimal" required id="principal" value="95000"><b>₽</b></span><small>Основной долг по всем кредитам к погашению до даты выплаты дивидендов. Если погашений нет, укажите 0.</small></label><label><span class="field-title">Запас на расходы</span><span class="field"><input aria-label="Запас на расходы" type="text" inputmode="decimal" required id="i8" value="2"><b>мес</b></span><small>Запас в месяцах. За один месяц берётся треть квартальных расходов без амортизации и налогов.</small></label><label><span class="field-title">Обязательные платежи после выплаты</span><span class="field"><input aria-label="Обязательные платежи после выплаты" type="text" inputmode="decimal" required id="upcoming" value="180000"><b>₽</b></span><small>До следующего надёжного поступления: например, зарплата, налог или платёж банку. Эту сумму оставляем сверх подушки. Инвестиционный бюджет учитывается отдельно.</small></label><label><span class="field-title">Какая часть поступлений может задержаться?</span><span class="field"><input aria-label="Какая часть поступлений может задержаться?" type="text" inputmode="decimal" required id="late" value="225000"><b>₽</b></span><small>Часть суммы из поля «Планируемые поступления», которая может прийти уже после выплаты.</small></label></div></section><button type="reset">Вернуть исходный пример</button><a class="mobile-result" href="#results">Посмотреть сумму к выводу ↓</a></form><aside id="results"><h2>Сколько можно вывести</h2><p>Всего владельцам до личного налога</p><output id="sum" aria-live="polite">—</output><details class="risk"><summary>Если поступления задержатся</summary><output id="stress">—</output><p id="riskHint"></p></details><p id="share"></p><p id="status" role="status"></p><details><summary>Подробный расчёт</summary><dl id="ledger"></dl></details></aside></article></main><script>
+const rub=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+function calc(v){
+ const [rev,direct,indirect,ads,amort,interest,taxRate,rate,cash,receipts,payments,principal,months,upcoming,late]=v;
+ const costs=direct+indirect+ads+interest;
+ const ebt=rev-costs-amort, tax=Math.max(0,rev)*taxRate/100, net=ebt-tax;
+ const investmentBudget=Math.max(0,net)*rate/100, profit=Math.max(0,net-investmentBudget);
+ const monthlyInvestment=investmentBudget/3;
+ const monthlyCosts=costs/3, target=monthlyCosts*months, totalPayments=payments+principal+monthlyInvestment;
+ const projectedCash=cash+receipts-totalPayments;
+ const available=projectedCash-target-upcoming;
+ const pay=Math.max(0,Math.min(profit,available));
+ const stress=Math.max(0,Math.min(profit,available-late));
+ return {net,pay,stress,investmentBudget,monthlyInvestment,totalPayments,projectedCash,profit,items:[
+ ['Прибыль до налогов',ebt],['Налог за квартал',tax],['Чистая прибыль за квартал',net],
+ ['Инвестиции из чистой прибыли за квартал',investmentBudget],['Прибыль после резерва на инвестиции',profit],
+ ['Средние расходы за месяц',monthlyCosts],['Оплата инвестиций за месяц (⅓ бюджета)',monthlyInvestment],['Все платежи, включая кредит и инвестиции',totalPayments],
+ ['Остаток после всех платежей месяца к дате выплаты',projectedCash],['Финансовая подушка',target],
+ ['Оставляем на ближайшие обязательные платежи',upcoming],['Деньги для выплаты по плану',Math.max(0,available)],
+ ['Поступления под риском задержки',late],['Деньги для выплаты при задержке',Math.max(0,available-late)]]};
+}
+const form=document.querySelector('form'),get=id=>document.getElementById(id);
+const fields=Array.from(form.querySelectorAll('input:not([readonly])'));
+function numericText(field){
+ return field.value.trim().replace(/[ \u00a0\u202f]/g,'').replace(',','.');
+}
+function readField(field){
+ const value=numericText(field);
+ return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value)?Number(value):NaN;
+}
+function formatField(field){
+ if(!Number.isFinite(readField(field)))return;
+ const parts=numericText(field).match(/^([+-]?)(\d*)(?:\.(\d*))?(e[+-]?\d+)?$/i);
+ const whole=(parts[2]||'0').replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+ field.value=parts[1]+whole+(parts[3]?','+parts[3]:'')+(parts[4]||'');
+}
+function render(){
+ const values=fields.map(readField);
+ let error='';
+ if(!values.every(Number.isFinite)) error='Заполните все поля числами.';
+ else if(values.some(n=>n<0)||values[6]>100||values[7]>100) error='Суммы должны быть неотрицательными, проценты — от 0 до 100.';
+ else if(readField(get('late'))>readField(get('receipts'))) error='Сумма под риском задержки превышает планируемые поступления.';
+ const ok=!error,r=calc(values);
+ get('monthlyInvestment').value=values.slice(0,8).every(n=>Number.isFinite(n)&&n>=0)&&values[6]<=100&&values[7]<=100?r.monthlyInvestment.toLocaleString('ru-RU',{maximumFractionDigits:2}):'—';
+ get('sum').textContent=ok?rub(r.pay):'—';
+ get('stress').textContent=ok?rub(r.stress):'—';
+ get('riskHint').textContent=ok?'Если к дате выплаты задержится '+rub(values[14])+'.':'';
+ get('share').textContent=ok?(r.net>0?r.pay/r.net*100:0).toLocaleString('ru-RU',{maximumFractionDigits:2})+' % чистой прибыли по плану':'';
+ const status=get('status');
+ status.textContent=error||(r.pay===0&&r.net>0&&r.investmentBudget>=r.net?'Инвестиционный бюджет покрывает всю чистую прибыль квартала. На дивиденды из неё средств не остаётся.':r.pay===0?'По плану средств для выплаты нет.':r.stress<r.pay?'При задержке поступлений выплата уменьшится на '+rub(r.pay-r.stress)+'.':'Указанная задержка не уменьшает выплату.');
+ status.style.setProperty('--signal',ok&&r.pay>0&&r.pay===r.stress?'#a9d99b':'#f5d070');
+ get('ledger').innerHTML=r.items.map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+(ok?rub(n):'—')+'</dd></div>').join('');
+}
+function refresh(){fields.forEach(formatField);render()}
+function groupWhileTyping(field){
+ const raw=field.value;
+ const compact=raw.replace(/[ \u00a0\u202f]/g,'');
+ if(!/^\d*(?:[.,]\d*)?$/.test(compact))return;
+ const pos=field.selectionStart??raw.length;
+ const count=raw.slice(0,pos).replace(/[ \u00a0\u202f]/g,'').length;
+ const grouped=compact.replace(/^\d+/,digits=>digits.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')).replace('.',',');
+ if(grouped===raw)return;
+ field.value=grouped;
+ let caret=0,seen=0;
+ while(caret<grouped.length&&seen<count){if(grouped[caret++]!=='\u00a0')seen++}
+ field.setSelectionRange(caret,caret);
+}
+form.oninput=e=>{
+ if(fields.includes(e.target)&&!e.isComposing)groupWhileTyping(e.target);
+ render();
+};
+form.onfocusout=e=>{if(fields.includes(e.target))formatField(e.target)};
+form.onkeydown=e=>{
+ if(e.key==='Enter'&&fields.includes(e.target)){
+  e.preventDefault();formatField(e.target);render();e.target.blur();
+ }
+};
+form.onreset=()=>setTimeout(refresh);
+form.onsubmit=e=>e.preventDefault();
+refresh();
+get("previewNotice").hidden=true;
+</script></html>
